@@ -34,8 +34,10 @@ jobs:
         uses: devcontainers/ci@v0.3
         with:
           configFile: ./.devcontainer/build/devcontainer.json
-          imageName: ghcr.io/jakebair-delinea/governance-interview/devcontainer
-          cacheFrom: ghcr.io/jakebair-delinea/governance-interview/devcontainer:latest
+          # Package name must match the repo so GHCR auto-links it to this
+          # repository and GITHUB_TOKEN is allowed to push.
+          imageName: ghcr.io/jakebair-delinea/governance-interview
+          cacheFrom: ghcr.io/jakebair-delinea/governance-interview:latest
           # Only main pushes update the image; PRs and manual runs just validate.
           push: filter
           refFilterForPush: refs/heads/main

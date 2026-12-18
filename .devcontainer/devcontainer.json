@@ -3,7 +3,7 @@
 // .devcontainer/build/devcontainer.json, so no features run at startup.
 {
 	"name": "Terraform + Azure",
-	"image": "ghcr.io/jakebair-delinea/governance-interview/devcontainer:latest",
+	"image": "ghcr.io/jakebair-delinea/governance-interview:latest",
 	"customizations": {
 		"vscode": {
 			"extensions": [
