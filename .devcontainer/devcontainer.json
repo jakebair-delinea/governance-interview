@@ -4,6 +4,11 @@
 {
 	"name": "Terraform + Azure",
 	"image": "ghcr.io/jakebair-delinea/governance-interview:latest",
+	// Key Vault that .devcontainer/claude-api-key.sh reads the Claude API key
+	// from (created by admin/claude-keyvault).
+	"containerEnv": {
+		"CLAUDE_KEYVAULT_NAME": "kv-govinterview-claude"
+	},
 	"customizations": {
 		"vscode": {
 			"extensions": [

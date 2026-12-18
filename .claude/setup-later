@@ -1,0 +1,3 @@
+{
+  "apiKeyHelper": "bash \"$(git rev-parse --show-toplevel)/.devcontainer/claude-api-key.sh\""
+}
