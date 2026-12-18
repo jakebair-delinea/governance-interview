@@ -37,6 +37,9 @@ jobs:
           # Package name must match the repo so GHCR auto-links it to this
           # repository and GITHUB_TOKEN is allowed to push.
           imageName: ghcr.io/jakebair-delinea/governance-interview
+          # On the very first build this tag doesn't exist yet, so the
+          # "failed to configure registry cache importer: not found" message
+          # is expected and harmless; later builds reuse the cached layers.
           cacheFrom: ghcr.io/jakebair-delinea/governance-interview:latest
           # Only main pushes update the image; PRs and manual runs just validate.
           push: filter
