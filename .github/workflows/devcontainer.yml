@@ -1,0 +1,49 @@
+name: Build devcontainer image
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.devcontainer/**'
+      - '.github/workflows/devcontainer.yml'
+  pull_request:
+    paths:
+      - '.devcontainer/**'
+      - '.github/workflows/devcontainer.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build (and cache) devcontainer image
+        uses: devcontainers/ci@v0.3
+        with:
+          configFile: ./.devcontainer/devcontainer-build.json
+          imageName: ghcr.io/jakebair-delinea/governance-interview/devcontainer
+          cacheFrom: ghcr.io/jakebair-delinea/governance-interview/devcontainer:latest
+          # Only main pushes update the image; PRs and manual runs just validate.
+          push: filter
+          refFilterForPush: refs/heads/main
+          eventFilterForPush: |
+            push
+            workflow_dispatch
+          runCmd: |
+            command -v terraform
+            command -v az
+            command -v opencode
+            terraform version

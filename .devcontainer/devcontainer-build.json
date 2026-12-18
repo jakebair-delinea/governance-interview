@@ -1,0 +1,30 @@
+// Build configuration used by .github/workflows/devcontainer.yml.
+// The resulting image is pushed to GHCR and consumed by devcontainer.json,
+// so features are installed once per commit instead of once per codespace.
+{
+	"name": "Terraform + Azure (build)",
+	// Bookworm is supported by Microsoft's Azure CLI apt repo. On trixie the
+	// feature's apt install fails and falls back to building azure-cli via pip,
+	// which is by far the slowest step in this container.
+	"image": "mcr.microsoft.com/devcontainers/javascript-node:4-24-bookworm",
+	"features": {
+		"ghcr.io/devcontainers/features/azure-cli:1": {
+			"version": "latest"
+			// Bicep is not used by this project. It is off by default and
+			// enabling it would add another download to every build.
+		},
+		"ghcr.io/devcontainers/features/terraform:1": {
+			// An exact version lets the feature skip its `git ls-remote` lookup.
+			"version": "1.17.3",
+			// These default to "latest" in the feature, so they must be
+			// explicitly disabled. Otherwise each build downloads tflint and
+			// terragrunt and runs GPG/cosign verification (with retries).
+			"tflint": "none",
+			"terragrunt": "none"
+		},
+		"ghcr.io/jsburckhardt/devcontainer-features/opencode:1": {
+			// Avoids a GitHub API call to resolve "latest" on every build.
+			"version": "2.6.4"
+		}
+	}
+}
