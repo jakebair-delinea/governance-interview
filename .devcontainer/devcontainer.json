@@ -9,7 +9,8 @@
 			"extensions": [
 				"hashicorp.terraform",
 				"ms-vscode.azurecli",
-				"sst-dev.opencode"
+				"sst-dev.opencode",
+				"anthropic.claude-code"
 			]
 		}
 	}

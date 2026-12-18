@@ -25,6 +25,9 @@
 		"ghcr.io/jsburckhardt/devcontainer-features/opencode:1": {
 			// Avoids a GitHub API call to resolve "latest" on every build.
 			"version": "2.6.4"
-		}
+		},
+		// Official feature; the Node.js base image already provides npm, so
+		// this is just one global install performed at image build time.
+		"ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {}
 	}
 }

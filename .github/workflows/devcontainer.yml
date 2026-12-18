@@ -51,4 +51,5 @@ jobs:
             command -v terraform
             command -v az
             command -v opencode
+            command -v claude
             terraform version
