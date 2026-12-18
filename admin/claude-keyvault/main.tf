@@ -50,6 +50,19 @@ variable "interview_user_upn" {
   default     = "governance-interview@DelineaCESandbox.onmicrosoft.com"
 }
 
+variable "tags" {
+  description = "Required by the subscription's tagging policy."
+  type        = map(string)
+  default = {
+    env           = "sandbox"
+    productRegion = "us"
+    productName   = "other"
+    createdBy     = "jake.bair@delinea.com"
+    owner         = "jake.bair@delinea.com"
+    createdFor    = "jake.bair@delinea.com"
+  }
+}
+
 data "azurerm_client_config" "current" {}
 
 data "azuread_user" "interview" {
@@ -59,6 +72,7 @@ data "azuread_user" "interview" {
 resource "azurerm_resource_group" "claude" {
   name     = var.resource_group_name
   location = var.location
+  tags     = var.tags
 }
 
 resource "azurerm_key_vault" "claude" {
@@ -68,6 +82,7 @@ resource "azurerm_key_vault" "claude" {
   tenant_id                  = data.azurerm_client_config.current.tenant_id
   sku_name                   = "standard"
   rbac_authorization_enabled = true
+  tags                       = var.tags
 }
 
 # Lets the interviewer running this module write/rotate the secret.
