@@ -1,6 +1,6 @@
 // Codespaces and local dev container sessions pull the prebuilt image from
 // GHCR. It is built by .github/workflows/devcontainer.yml from
-// .devcontainer/devcontainer-build.json, so no features run at startup.
+// .devcontainer/build/devcontainer.json, so no features run at startup.
 {
 	"name": "Terraform + Azure",
 	"image": "ghcr.io/jakebair-delinea/governance-interview/devcontainer:latest",

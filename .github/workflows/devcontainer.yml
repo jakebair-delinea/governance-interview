@@ -33,7 +33,7 @@ jobs:
       - name: Build (and cache) devcontainer image
         uses: devcontainers/ci@v0.3
         with:
-          configFile: ./.devcontainer/devcontainer-build.json
+          configFile: ./.devcontainer/build/devcontainer.json
           imageName: ghcr.io/jakebair-delinea/governance-interview/devcontainer
           cacheFrom: ghcr.io/jakebair-delinea/governance-interview/devcontainer:latest
           # Only main pushes update the image; PRs and manual runs just validate.

@@ -1,5 +1,5 @@
 // Build configuration used by .github/workflows/devcontainer.yml.
-// The resulting image is pushed to GHCR and consumed by devcontainer.json,
+// The resulting image is pushed to GHCR and consumed by ../devcontainer.json,
 // so features are installed once per commit instead of once per codespace.
 {
 	"name": "Terraform + Azure (build)",
